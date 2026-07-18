@@ -196,7 +196,7 @@ class WhatsAppService {
     }
 
     // ─── Pacing Logic (Simple Delay Only) ──────────────────────────────────
-    
+
     // We keep a small 1-2 second delay to avoid looking like a bot to WhatsApp
     const delay = Math.floor(Math.random() * 1000) + 1000;
     log.debug(`⏳ Anti-ban delay: ${Math.floor(delay / 1000)}s`);

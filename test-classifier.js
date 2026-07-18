@@ -70,17 +70,17 @@ async function runTests() {
   header('TEST CASE 1: Exact and Case-Insensitive Keyword Matching');
 
   const positiveCases = [
-    { text: 'Check out this beautiful saree for party wear!', expected: 'saree' },
-    { text: 'SAREE sale is on!', expected: 'saree' },
-    { text: 'Ladies fashion deals', expected: 'ladies' },
-    { text: 'Best kurti collection ever', expected: 'kurti' },
     { text: 'lip balm and lipstick combo', expected: 'lipstick' },
     { text: 'Anti aging serum for face skin care', expected: 'anti aging' },
-    { text: 'Self-care routines for girls', expected: 'self-care' },
-    { text: 'Buy a sports bra online', expected: 'sports bra' },
-    { text: 'Check out these wedges and heels', expected: 'heels' },
+    { text: 'Self-care routines for adults', expected: 'self-care' },
     { text: 'Feminine care hygiene products', expected: 'feminine care' },
-    { text: 'Postpartum feeding dress for maternity', expected: 'maternity' }
+    { text: 'Best trimmer for men shaving', expected: 'trimmer' },
+    { text: 'Shampoo and conditioner set', expected: 'shampoo' },
+    { text: 'Premium body wash and shower gel', expected: 'body wash' },
+    { text: 'Strong hold hair wax and gel', expected: 'hair wax' },
+    { text: 'Luxury perfume for men and women', expected: 'perfume' },
+    { text: 'Facial massage oil and essential oil', expected: 'essential oil' },
+    { text: 'Nail polish and makeup cosmetics kit', expected: 'makeup' }
   ];
 
   for (const tc of positiveCases) {
@@ -101,11 +101,20 @@ async function runTests() {
     'This is a software engineering job.', // contains "wear" (as part of software)
     'We are sharing files today.',         // contains "sari" (as part of sharing)
     'spring is a beautiful season.',       // contains "ring" (as part of spring)
-    'He is wearing a tuxedo.',             // contains "wear" as part of wearing (wear itself should match, but boundary prevents wearing? Wait, wearing should not match unless wear is isolated. "wear" has word boundary in regex, so "wearing" fails. Let's see: \bwear\b does not match wearing. Correct!)
-    'mistake happens to everyone.',        // contains "mist" (as part of mistake)
-    'This is an orange fruit.',            // does not contain any keyword
-    'Intel Core i9 Processor laptop deal',  // tech deal, no matching keywords
-    'Smartwatch for men'                   // contains "watch" inside "Smartwatch"? Wait! Does "Smartwatch" match "watch"? If regex is \bwatch\b, "Smartwatch" will NOT match because 'h' and 'w' are word characters, so no boundary. Correct!
+    'He is wearing a tuxedo.',             
+    'mistake happens to everyone.',        
+    'This is an orange fruit.',            
+    'Intel Core i9 Processor laptop deal', 
+    'Smartwatch for men',
+    'Check out this beautiful saree for party wear!', // No longer matching fashion
+    'Ladies fashion deals',                           // No longer matching general gender/fashion
+    'Best kurti collection ever',                     // No longer matching clothing
+    'Buy a sports bra online',                         // No longer matching innerwear
+    'Check out these wedges and heels',                // No longer matching footwear
+    'Postpartum feeding dress for maternity',          // No longer matching clothing/maternity
+    'Latest denim jeans and casual shirt for men',     // General men's fashion
+    'Nike sports sneakers and shoes sale',             // General footwear
+    'Stylish leather wallet and handbag'               // Bags & general accessories
   ];
 
   for (const text of negativeCases) {
@@ -129,7 +138,7 @@ async function runTests() {
         <script>console.log("running top javascript");</script>
       </head>
       <body>
-        <div class="product-title">Beautiful Saree &amp; Kurti Set</div>
+        <div class="product-title">Beautiful Lipstick &amp; Eye Makeup Set</div>
         <p>Buy this now &nbsp; for &quot;Special price&quot;!</p>
         <!-- Comments to ignore -->
       </body>
@@ -140,7 +149,7 @@ async function runTests() {
   log.debug('Stripped HTML Output:', { stripped });
 
   assert(
-    stripped.includes('Beautiful Saree & Kurti Set'),
+    stripped.includes('Beautiful Lipstick & Eye Makeup Set'),
     'Correctly decoded HTML entities and stripped tags',
     'HTML entity decoding or tag stripping failed'
   );
@@ -150,7 +159,7 @@ async function runTests() {
     'Failed to strip style or script block contents'
   );
   assert(
-    categoryClassifier.findMatchingKeyword(stripped) === 'saree',
+    categoryClassifier.findMatchingKeyword(stripped) === 'makeup',
     'Successfully matched keyword in stripped HTML',
     'Failed to match keyword in stripped HTML'
   );
@@ -162,24 +171,24 @@ async function runTests() {
 
   // 4a. Fast path (matches local text)
   const fpRes = await categoryClassifier.shouldRouteToBeautyLifestyle({
-    text: 'Buy this designer kurti at 50% discount!',
+    text: 'Buy this designer lipstick at 50% discount!',
     urls: []
   });
   assert(
-    fpRes.shouldRoute === true && fpRes.source === 'text' && fpRes.matchedKeyword === 'kurti',
+    fpRes.shouldRoute === true && fpRes.source === 'text' && fpRes.matchedKeyword === 'lipstick',
     'Fast path matched local text correctly',
     `Fast path failed: ${JSON.stringify(fpRes)}`
   );
 
   // 4b. Local mismatch, URL HTML match (scrapes page)
-  mockedHtmlResponse = '<html><body><h1>Super Soft Cotton Nightdress</h1></body></html>';
+  mockedHtmlResponse = '<html><body><h1>Super Soft Cotton Face Wash</h1></body></html>';
   mockedHtmlError = null;
   const urlRes = await categoryClassifier.shouldRouteToBeautyLifestyle({
     text: 'Click here: https://amazon.in/dp/B0CHX1W1XY',
     urls: ['https://amazon.in/dp/B0CHX1W1XY']
   });
   assert(
-    urlRes.shouldRoute === true && urlRes.source === 'html' && urlRes.matchedKeyword === 'nightdress',
+    urlRes.shouldRoute === true && urlRes.source === 'html' && urlRes.matchedKeyword === 'face wash',
     'Bypassed local mismatch and successfully matched keyword in URL HTML',
     `URL HTML match failed: ${JSON.stringify(urlRes)}`
   );
@@ -230,8 +239,9 @@ async function runTests() {
   });
 
   await messageProcessor.process(beautyDeal);
+  const config = require('./src/config/env');
   assert(
-    routedJid === '120363408116455659_beauty@g.us',
+    routedJid === config.whatsapp.beautyLifestyleGroup,
     'EarnKaro pipeline correctly routed beauty/lifestyle deal to Beauty & Lifestyle JID',
     `EarnKaro routing failed, got target JID: ${routedJid}`
   );
@@ -284,7 +294,7 @@ async function runTests() {
 
   await telegramBotMessageProcessor.process(amazonBeautyDeal);
   assert(
-    routedJid === '120363408116455659_beauty@g.us',
+    routedJid === config.whatsapp.beautyLifestyleGroup,
     'Telegram Bot pipeline correctly routed beauty/lifestyle deal to Beauty & Lifestyle JID',
     `Telegram Bot routing failed, got JID: ${routedJid}`
   );

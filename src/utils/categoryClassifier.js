@@ -33,70 +33,227 @@ function getRandomHeaders() {
 
 // Complete list of keywords compiled from requirements
 const BEAUTY_LIFESTYLE_KEYWORDS = [
-  // Fashion & Clothing
-  'women', 'woman', 'ladies', 'lady', 'girls', 'girl', 'female', 'fashion',
-  'clothing', 'apparel', 'outfit', 'wear', 'western wear', 'ethnic wear',
-  'casual wear', 'party wear', 'formal wear', 'office wear', 'festive wear',
-  'designer wear', 'luxury wear',
+  // Audience
+  'women', 'woman', 'ladies', 'lady', 'girls', 'girl', 'female',
+
+  // Fashion
+  'fashion', 'style', 'clothing', 'apparel', 'outfit', 'wear',
+  'western wear', 'ethnic wear', 'casual wear', 'party wear',
+  'formal wear', 'office wear', 'festive wear', 'designer wear',
+  'luxury wear', 'winter wear', 'summer wear', 'activewear',
+  'sportswear', 'maternity wear', 'plus size',
 
   // Ethnic Wear
-  'saree', 'sari', 'lehenga', 'chaniya choli', 'kurti', 'kurta set',
-  'salwar suit', 'salwar kameez', 'anarkali', 'dupatta', 'palazzo',
-  'sharara', 'gharara', 'ethnic gown', 'ethnic dress',
+  'saree', 'sari', 'lehenga', 'chaniya choli', 'kurti', 'kurti set',
+  'kurta', 'kurta set', 'salwar suit', 'salwar kameez',
+  'anarkali', 'dupatta', 'palazzo', 'sharara', 'gharara',
+  'ethnic gown', 'ethnic dress',
 
-  // Western Wear
-  'dress', 'midi dress', 'maxi dress', 'bodycon dress', 'gown', 'top',
-  'crop top', 'shirt', 'tshirt', 't-shirt', 'tank top', 'camisole',
-  'jumpsuit', 'romper', 'co-ord set', 'coord set', 'skirt', 'mini skirt',
-  'pencil skirt', 'jeans', 'jeggings', 'trousers', 'pants', 'shorts',
-  'blazer', 'jacket', 'shrug',
+  // Dresses
+  'dress', 'maxi dress', 'midi dress', 'mini dress',
+  'bodycon dress', 'a-line dress', 'shirt dress',
+  'wrap dress', 'gown',
+
+  // Tops
+  'top', 'crop top', 'tank top', 'camisole',
+  'tube top', 'off shoulder top', 'peplum top',
+
+  // Shirts
+  'shirt', 'tshirt', 't-shirt', 'oversized t-shirt',
+  'polo t-shirt', 'hoodie', 'sweatshirt',
+
+  // Bottom Wear
+  'jeans', 'wide leg jeans', 'skinny jeans',
+  'jeggings', 'leggings', 'pants', 'trousers',
+  'cargo pants', 'palazzo pants',
+  'shorts', 'capri', 'skirt', 'mini skirt',
+  'midi skirt', 'pencil skirt',
+
+  // One Piece
+  'jumpsuit', 'romper', 'co-ord set', 'coord set',
+
+  // Jackets
+  'blazer', 'jacket', 'shrug', 'cardigan',
+  'coat', 'windcheater',
 
   // Innerwear
-  'bra', 'sports bra', 'bralette', 'lingerie', 'panty', 'panties',
-  'shapewear', 'camisole', 'sleepwear', 'nightwear', 'night suit', 'nightdress',
+  'bra', 'sports bra', 'bralette', 'lingerie',
+  'panty', 'panties', 'briefs',
+  'shapewear', 'slip', 'camisole',
+  'nightwear', 'nightdress', 'night suit',
+  'sleepwear', 'robe',
 
   // Footwear
-  'heels', 'sandals', 'slippers', 'flats', 'wedges', 'stilettos', 'pumps',
-  'loafers', 'sneakers', 'shoes', 'boots', 'footwear',
+  'footwear', 'shoes', 'heels', 'sandals',
+  'slippers', 'flip flops', 'flats',
+  'wedges', 'stilettos', 'pumps',
+  'loafers', 'mules', 'sneakers',
+  'boots', 'running shoes',
+  'sports shoes', 'walking shoes',
 
-  // Bags & Accessories
-  'handbag', 'purse', 'wallet', 'sling bag', 'tote bag', 'shoulder bag',
-  'clutch', 'backpack', 'jewellery', 'jewelry', 'necklace', 'pendant',
-  'earrings', 'studs', 'jhumka', 'bracelet', 'bangle', 'anklet', 'ring',
-  'watch', 'sunglasses', 'hairband', 'scrunchie', 'hair clip',
+  // Bags
+  'handbag', 'bag', 'purse', 'wallet',
+  'sling bag', 'crossbody bag',
+  'tote bag', 'shoulder bag',
+  'clutch', 'backpack', 'laptop bag',
+  'travel bag', 'duffle bag',
 
-  // Beauty & Makeup
-  'makeup', 'cosmetic', 'cosmetics', 'beauty', 'lipstick', 'lip balm',
-  'lip gloss', 'lip liner', 'foundation', 'concealer', 'compact', 'powder',
-  'blush', 'highlighter', 'contour', 'kajal', 'eyeliner', 'mascara',
-  'eyeshadow', 'eyebrow pencil', 'primer', 'setting spray', 'makeup remover',
+  // Jewellery
+  'jewellery', 'jewelry',
+  'necklace', 'pendant', 'chain',
+  'earrings', 'studs', 'hoops',
+  'jhumka', 'bracelet', 'bangle',
+  'anklet', 'ring', 'nose pin',
+  'mangalsutra', 'brooch',
+
+  // Fashion Accessories
+  'watch', 'smartwatch',
+  'sunglasses', 'belt',
+  'hairband', 'scrunchie',
+  'hair clip', 'hair pin',
+  'scarf', 'stole', 'cap',
+  'hat', 'gloves',
+
+  // Makeup
+  'beauty', 'makeup', 'cosmetic', 'cosmetics',
+  'lipstick', 'lip balm', 'lip gloss',
+  'lip liner', 'foundation',
+  'concealer', 'compact',
+  'face powder', 'loose powder',
+  'bb cream', 'cc cream',
+  'blush', 'highlighter',
+  'contour', 'bronzer',
+  'primer', 'setting spray',
+  'setting powder',
+  'kajal', 'eyeliner',
+  'mascara', 'eyeshadow',
+  'eyebrow pencil',
+  'brow gel',
+  'makeup remover',
+  'micellar water',
 
   // Skincare
-  'skincare', 'skin care', 'face wash', 'cleanser', 'toner', 'serum',
-  'moisturizer', 'sunscreen', 'face cream', 'night cream', 'day cream',
-  'under eye cream', 'face mask', 'sheet mask', 'scrub', 'exfoliator',
-  'facial kit', 'anti ageing', 'anti aging', 'acne care', 'pimple care',
+  'skincare', 'skin care',
+  'cleanser', 'face wash',
+  'toner', 'serum',
+  'vitamin c serum',
+  'niacinamide serum',
+  'retinol serum',
+  'moisturizer',
+  'face cream',
+  'day cream',
+  'night cream',
+  'under eye cream',
+  'eye gel',
+  'sunscreen',
+  'sun cream',
+  'sunblock',
+  'sheet mask',
+  'face mask',
+  'peel off mask',
+  'scrub',
+  'exfoliator',
+  'facial kit',
+  'face mist',
+  'anti ageing',
+  'anti aging',
+  'acne care',
+  'pimple care',
+  'blackhead remover',
 
   // Hair Care
-  'hair care', 'shampoo', 'conditioner', 'hair oil', 'hair serum', 'hair mask',
-  'hair spa', 'hair color', 'hair dye', 'hair straightener', 'curler', 'hair dryer',
+  'hair care',
+  'shampoo',
+  'conditioner',
+  'hair oil',
+  'hair serum',
+  'hair mask',
+  'hair spa',
+  'hair cream',
+  'hair wax',
+  'hair gel',
+  'hair spray',
+  'dry shampoo',
+  'hair color',
+  'hair dye',
 
-  // Personal Care
-  'personal care', 'hygiene', 'sanitary pads', 'menstrual cup', 'intimate wash',
-  'body wash', 'shower gel', 'body lotion', 'body butter', 'deodorant',
-  'perfume', 'fragrance', 'mist',
+  // Hair Styling
+  'hair straightener',
+  'hair curler',
+  'hair dryer',
+  'hot air brush',
+  'styler',
+
+  // Nail Care
+  'nail polish',
+  'gel polish',
+  'nail paint',
+  'nail remover',
+  'nail cutter',
+  'manicure kit',
+  'pedicure kit',
+
+  // Bath & Body
+  'body wash',
+  'shower gel',
+  'soap',
+  'body lotion',
+  'body butter',
+  'body oil',
+  'body scrub',
+  'body mist',
+  'deodorant',
+  'roll on',
+  'perfume',
+  'fragrance',
+  'mist',
+  'body spray',
+  'cologne',
+
+  // Feminine Care
+  'personal care',
+  'hygiene',
+  'sanitary pads',
+  'tampons',
+  'menstrual cup',
+  'panty liner',
+  'intimate wash',
+  'feminine care',
+
+  // Grooming
+  'grooming',
+  'trimmer',
+  'facial trimmer',
+  'eyebrow trimmer',
+  'epilator',
+  'hair remover',
+  'razor',
+  'shaving',
+  'shaving cream',
+  'shaving gel',
+  'aftershave',
+  'beard oil',
+  'beard balm',
+  'beard wash',
+  'grooming kit',
 
   // Beauty Devices
-  'epilator', 'facial trimmer', 'eyebrow trimmer', 'hair remover',
-  'facial steamer', 'beauty device', 'skincare device',
+  'beauty device',
+  'skincare device',
+  'facial steamer',
+  'facial brush',
+  'face roller',
+  'gua sha',
+  'led mask',
 
-  // Maternity & Women's Health
-  'maternity', 'pregnancy', 'nursing bra', 'feeding gown', 'feeding dress',
-  'postpartum', 'baby bump support',
-
-  // Lifestyle
-  'women lifestyle', 'beauty essentials', 'self care', 'self-care', 'wellness',
-  'grooming', 'feminine care'
+  // Wellness
+  'wellness',
+  'self care',
+  'self-care',
+  'massage oil',
+  'essential oil',
+  'massager',
+  'aromatherapy'
 ];
 
 // Helper to escape special regex characters
@@ -112,7 +269,7 @@ const compiledRegexes = BEAUTY_LIFESTYLE_KEYWORDS.map(keyword => {
   // Use word boundaries. Since hyphens/spaces are non-word chars,
   // we carefully handle boundaries to avoid regex matching bugs.
   const escaped = escapeRegExp(keyword);
-  
+
   // Custom boundary check: keyword should not be embedded inside larger letters
   // e.g. "wear" in "software" should fail, but "western wear" in "best western wear" should match.
   // We use lookaround-like structures to be extremely robust.
@@ -126,7 +283,7 @@ const compiledRegexes = BEAUTY_LIFESTYLE_KEYWORDS.map(keyword => {
  */
 function findMatchingKeyword(text) {
   if (!text || typeof text !== 'string') return null;
-  
+
   for (let i = 0; i < compiledRegexes.length; i++) {
     if (compiledRegexes[i].test(text)) {
       return BEAUTY_LIFESTYLE_KEYWORDS[i];
@@ -142,24 +299,24 @@ function findMatchingKeyword(text) {
  */
 function stripHtml(html) {
   if (!html || typeof html !== 'string') return '';
-  
+
   // Remove script and style elements and their content
   let text = html.replace(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi, '');
-  
+
   // Remove HTML comments
   text = text.replace(/<!--[\s\S]*?-->/g, '');
-  
+
   // Remove other HTML tags
   text = text.replace(/<[^>]+>/g, ' ');
-  
+
   // Unescape standard HTML entities
   text = text.replace(/&nbsp;/g, ' ')
-             .replace(/&amp;/g, '&')
-             .replace(/&lt;/g, '<')
-             .replace(/&gt;/g, '>')
-             .replace(/&quot;/g, '"')
-             .replace(/&#39;/g, "'");
-             
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+
   // Replace multiple spaces/newlines with a single space
   return text.replace(/\s+/g, ' ').trim();
 }
@@ -173,25 +330,25 @@ async function checkProductPage(url) {
   try {
     const headers = getRandomHeaders();
     log.info(`Checking product page for beauty/lifestyle keywords`, { url });
-    
+
     const response = await axios.get(url, {
       headers,
       timeout: 5000,
       maxRedirects: 3
     });
-    
+
     const html = response.data;
     if (typeof html !== 'string') return { isMatch: false, keyword: null };
-    
+
     // Check if CAPTCHA page
     if (html.includes('Robot Check') || html.includes('captcha')) {
       log.warn(`Blocked by CAPTCHA when scanning product page; skipping HTML checks`, { url });
       return { isMatch: false, keyword: null };
     }
-    
+
     const cleanText = stripHtml(html);
     const matched = findMatchingKeyword(cleanText);
-    
+
     if (matched) {
       log.info(`Keyword match found in product page HTML content!`, { url, matched });
       return { isMatch: true, keyword: matched };
@@ -199,7 +356,7 @@ async function checkProductPage(url) {
   } catch (err) {
     log.warn(`Failed to fetch product page HTML for categorization`, { url, error: err.message });
   }
-  
+
   return { isMatch: false, keyword: null };
 }
 
@@ -219,7 +376,7 @@ async function shouldRouteToBeautyLifestyle({ text, urls }) {
     log.info(`Category Match: Found keyword "${textMatch}" in deal text content. Routing to Beauty & Lifestyle.`);
     return { shouldRoute: true, matchedKeyword: textMatch, source: 'text' };
   }
-  
+
   // 2. If no text match and we have URLs, scrape the first URL to check product page details
   if (urls && urls.length > 0) {
     const { isMatch, keyword } = await checkProductPage(urls[0]);
@@ -227,7 +384,7 @@ async function shouldRouteToBeautyLifestyle({ text, urls }) {
       return { shouldRoute: true, matchedKeyword: keyword, source: 'html' };
     }
   }
-  
+
   return { shouldRoute: false, matchedKeyword: null, source: null };
 }
 
